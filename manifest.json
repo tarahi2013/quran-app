@@ -1,0 +1,28 @@
+{
+  "name": "قرآن کریم",
+  "short_name": "قرآن",
+  "description": "اپلیکیشن قرآن کریم با خط عثمان طه",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#1a0a00",
+  "theme_color": "#c8a96e",
+  "orientation": "portrait",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["education", "religion"],
+  "screenshots": []
+}

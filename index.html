@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="قرآن کریم">
+  <meta name="theme-color" content="#1a0a00">
+  <meta name="description" content="قرآن کریم - خط عثمان طه">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/style.css">
+  <title>قرآن کریم</title>
+</head>
+<body>
+
+<div id="app">
+
+  <!-- Header -->
+  <div id="header">
+    <button class="hdr-btn" onclick="openSearch()" title="جستجوی سوره">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+      </svg>
+    </button>
+
+    <div id="header-title">
+      <div id="surah-name">قرآن کریم</div>
+      <div id="surah-sub">خط عثمان طه</div>
+    </div>
+
+    <button class="hdr-btn" onclick="openAdmin()" title="پنل مدیریت">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+        <circle cx="12" cy="12" r="3"/>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/>
+        <path d="M12 2v2m0 16v2M2 12h2m16 0h2"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Page Strip -->
+  <div id="page-strip">
+    <button class="nav-btn" id="prev-btn" onclick="prevPage()" title="صفحه قبل">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="18" height="18">
+        <path d="M15 18l-6-6 6-6"/>
+      </svg>
+    </button>
+
+    <div style="display:flex;flex-direction:column;align-items:center;gap:2px">
+      <div id="page-display" onclick="openGoto()" title="رفتن به صفحه">الف</div>
+      <div id="juz-info">جزء ١</div>
+    </div>
+
+    <button class="nav-btn" id="next-btn" onclick="nextPage()" title="صفحه بعد">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="18" height="18">
+        <path d="M9 18l6-6-6-6"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Progress Bar -->
+  <div id="progress-bar"><div id="progress-fill" style="width:0%"></div></div>
+
+  <!-- Main Content -->
+  <div id="page-content">
+    <div class="loading-verse">جاري التحميل...</div>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <nav id="bottom-nav">
+    <button class="nav-item active" onclick="goPage(1)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+        <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+      </svg>
+      <span>قرآن</span>
+    </button>
+
+    <button class="nav-item" onclick="openSearch()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+      </svg>
+      <span>جستجو</span>
+    </button>
+
+    <button class="nav-item" onclick="openBookmarks()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+      </svg>
+      <span>بوکمارک</span>
+    </button>
+
+    <button class="nav-item" onclick="openGoto()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="3" y="3" width="18" height="18" rx="2"/>
+        <path d="M3 9h18M9 21V9"/>
+      </svg>
+      <span>صفحه</span>
+    </button>
+
+    <button class="nav-item" onclick="openAdmin()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="3"/>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/>
+      </svg>
+      <span>تنظیم</span>
+    </button>
+  </nav>
+
+</div><!-- /app -->
+
+<!-- Toast -->
+<div id="toast"></div>
+
+<!-- ══════════════════ MODALS ══════════════════ -->
+
+<!-- Search Modal -->
+<div id="search-modal" class="modal-overlay">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-title">جستجوی سوره</div>
+    <input id="search-input" type="search" placeholder="نام سوره یا شماره..." autocomplete="off">
+    <div id="search-list"></div>
+  </div>
+</div>
+
+<!-- Bookmarks Modal -->
+<div id="bookmark-modal" class="modal-overlay">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-title">بوکمارک‌ها</div>
+    <div id="bookmark-list"></div>
+  </div>
+</div>
+
+<!-- Goto Page Modal -->
+<div id="goto-modal" class="modal-overlay">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-title">رفتن به صفحه</div>
+    <div style="padding:24px;text-align:center">
+      <p style="color:var(--ivory-dim);font-size:14px;margin-bottom:16px;direction:ltr">
+        صفحه الف = الفاتحه &nbsp;|&nbsp; ۱ تا ۶۰۳
+      </p>
+      <div style="display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:20px">
+        <label style="color:var(--gold-dim);font-size:14px">صفحه:</label>
+        <input id="goto-input" type="number" min="1" max="603" placeholder="شماره...">
+      </div>
+      <div style="display:flex;gap:10px;justify-content:center">
+        <button class="btn-gold" onclick="submitGoto()">برو</button>
+        <button class="btn-gold" style="background:var(--bg-card);color:var(--ivory);border:1px solid var(--border)"
+                onclick="goPage(1);closeGoto()">الف (فاتحه)</button>
+        <button style="padding:8px 16px;background:none;border:1px solid var(--border);color:var(--ivory-dim);border-radius:8px;cursor:pointer"
+                onclick="closeGoto()">لغو</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Admin Panel Modal -->
+<div id="admin-modal" class="modal-overlay">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-title">⚙️ پنل مدیریت</div>
+
+    <div class="admin-section">
+      <div class="admin-label">اندازه متن قرآن</div>
+      <div class="admin-row">
+        <span style="font-size:13px;color:var(--ivory-dim)">کوچک</span>
+        <input id="admin-font-slider" type="range" min="18" max="44" step="1" style="flex:1;accent-color:var(--gold)">
+        <span style="font-size:13px;color:var(--ivory-dim)">بزرگ</span>
+        <span id="admin-font-val" style="color:var(--gold);font-size:13px;min-width:38px;text-align:center">28px</span>
+      </div>
+    </div>
+
+    <div class="admin-section">
+      <div class="admin-label">
+        تنظیم آیات صفحه <span id="admin-page-label" style="color:var(--gold)"></span>
+      </div>
+      <p style="font-size:12px;color:var(--ivory-dim);margin-bottom:12px;line-height:1.5">
+        می‌توانید آیات نمایش داده شده در این صفحه را تغییر دهید.
+        این تنظیم فقط برای شما ذخیره می‌شود.
+      </p>
+      <div class="admin-row">
+        <label style="color:var(--gold-dim);font-size:13px;min-width:50px">سوره:</label>
+        <input id="admin-surah-in" class="admin-input" type="number" min="1" max="114" placeholder="1-114">
+      </div>
+      <div class="admin-row">
+        <label style="color:var(--gold-dim);font-size:13px;min-width:50px">از آیه:</label>
+        <input id="admin-start-in" class="admin-input" type="number" min="1" placeholder="شماره آیه">
+        <label style="color:var(--gold-dim);font-size:13px;min-width:40px">تا:</label>
+        <input id="admin-end-in" class="admin-input" type="number" min="1" placeholder="شماره آیه">
+      </div>
+      <div class="admin-row" style="margin-top:8px">
+        <button class="btn-gold" onclick="applyAdminPageOverride()">ذخیره تغییرات</button>
+        <button class="btn-gold" style="background:rgba(180,68,68,0.8)" onclick="resetPageOverride()">بازگشت به پیش‌فرض</button>
+      </div>
+    </div>
+
+    <div class="admin-section">
+      <div class="admin-label">اطلاعات</div>
+      <p style="font-size:12px;color:var(--ivory-dim);line-height:1.6">
+        ✦ متن قرآن: خط عثمان طه<br>
+        ✦ صفحه‌بندی: ۶۰۴ صفحه (الف + ۱–۶۰۳)<br>
+        ✦ منبع متن: alquran.cloud API<br>
+        ✦ ذخیره‌سازی: محلی (localStorage)
+      </p>
+    </div>
+
+    <div style="padding:12px 16px;text-align:center">
+      <button style="padding:10px 24px;background:none;border:1px solid var(--border);color:var(--ivory-dim);border-radius:10px;cursor:pointer;font-family:var(--font-ui)"
+              onclick="closeAdmin()">بستن</button>
+    </div>
+  </div>
+</div>
+
+<!-- Scripts -->
+<script src="api/quran-data.js"></script>
+<script src="js/quran-pages.js"></script>
+<script>
+  // Make QURAN_DATA accessible globally
+  window.QURAN_DATA = QURAN_DATA;
+  window.QURAN_PAGES_MAP = QURAN_PAGES_MAP;
+</script>
+<script src="js/app.js"></script>
+
+</body>
+</html>
